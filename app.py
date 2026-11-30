@@ -8,6 +8,7 @@ MODEL_PATH = "models/pricing_model.pkl"
 DATA_PATH = "data/processed_data.csv"
 RAIN_MAP = {"Clear": "none", "Light rain": "light", "Heavy rain": "heavy"}
 
+
 @st.cache_resource
 def load_model():
     return joblib.load(MODEL_PATH)
@@ -19,6 +20,7 @@ def load_routes():
     routes = df.groupby(["source", "destination"])["distance"].median().reset_index()
     products = sorted(df["name"].unique())
     return products, routes
+
 
 st.title("Dynamic Pricing Engine")
 
@@ -58,7 +60,6 @@ col1.metric("Base price", f"${base_price:.2f}")
 col2.metric("Surge", f"x{surge:.2f}")
 col3.metric("Final price", f"${final_price:.2f}")
 
-# Comparison
 st.subheader("Scenario comparison")
 scenarios = {
     "Normal day (12:00, clear)": compute_surge(product, 12),
